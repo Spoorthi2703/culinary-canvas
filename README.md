@@ -29,7 +29,7 @@ Styling: CSS3 (Flexbox & Grid)
 
 🛠️ Installation & Setup
 
-*Clone the repository git clone https://github.com/YOUR_USERNAME/culinary-canvas.git cd culinary-canvas
+*Clone the repository git clone https://github.com/Spoorthi2703/culinary-canvas.git 
 
 *Backend Setup cd server npm install Create a .env file in the server directory: MONGO_URI=your_mongodb_connection_string PORT=5000 Start the server: npm start
 
