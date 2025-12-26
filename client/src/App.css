@@ -1,0 +1,230 @@
+/* 1. GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html, #root {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #fcfcfc;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  color: #333;
+}
+
+/* 2. AUTHENTICATION (Login/Register) */
+.auth-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.auth-form-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px;
+  background-color: white;
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-wrapper h1 {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+  color: #1a1a1a;
+  letter-spacing: -1px;
+}
+
+.auth-image-section {
+  flex: 1.4;
+  background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1500&q=80');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* 3. NAVIGATION BAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 8%;
+  background: #fff;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #004aad;
+  font-weight: 800;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* 4. FEED CONTAINERS & GRID SYSTEM (The 5th Post Fix) */
+.feed-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 140px 5% 80px 5%; /* Top padding for fixed navbar */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.feed-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #1a1a1a;
+  font-weight: 800;
+}
+
+/* Replaced Horizontal Carousel with a Responsive Grid */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Card Styling */
+.recipe-card-horizontal, .blog-card-horizontal {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.recipe-card-horizontal:hover, .blog-card-horizontal:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.card-image-container {
+  height: 220px;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.card-content {
+  padding: 25px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+/* 5. INPUT FORMS (The Typing Fix) */
+.form-card-center {
+  max-width: 550px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #ffffff;
+  color: #1a1a1a !important; /* Ensures text is visible while typing */
+  font-family: inherit;
+  transition: 0.3s;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #f39c12;
+}
+
+/* 6. BUTTONS & BADGES */
+.btn-primary {
+  width: 100%;
+  padding: 16px;
+  background: #f39c12;
+  color: white !important;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.calories-badge {
+  display: inline-block;
+  background: #fef5e7;
+  color: #f39c12;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.view-btn, .read-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 2px solid #f39c12;
+  color: #f39c12;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: auto; /* Pushes button to bottom of card */
+}
+
+.view-btn:hover, .read-btn:hover {
+  background: #f39c12;
+  color: #ffffff !important;
+}
+
+/* 7. FOOTER */
+footer {
+  background-color: #fff;
+  padding: 60px 8%;
+  border-top: 1px solid #eee;
+  margin-top: auto;
+}
+
+/* 8. RESPONSIVENESS */
+@media (max-width: 768px) {
+  .auth-image-section { display: none; }
+  .recipe-grid {
+    grid-template-columns: 1fr; /* Single column on mobile */
+  }
+}
